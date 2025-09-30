@@ -43,7 +43,7 @@ public class Main {
 //        IListaOrdenada<Object> lista3 = new LDEO<Object>(LDEO.Ordenacao.ASC, (o1, o2) ->
 //		{return o1 == o2;});
         IListaOrdenada<Aluno> lista4 = new LDEO<Aluno>(LDEO.Ordenacao.ASC, (o1, o2) ->
-		{return o1.getMatricula() - o2.getMatricula();});
+		{return o1.getNome().compareToIgnoreCase(o2.getNome()) ;});
 		
 //		lista1.inserirFim(2);
 //		lista1.inserirFim(4);
@@ -74,6 +74,18 @@ public class Main {
         lista4.inserir(new Aluno(123, "João da Silva"));
         lista4.inserir(new Aluno(456, "Beatriz Peixoto"));
         lista4.inserir(new Aluno(789, "Carlos Carvalho"));
+		lista4.inserir(new Aluno(223, "Chocolate Nopasso"));
+		lista4.inserir(new Aluno(342, "Merlin de Sousa"));
+		lista4.inserir(new Aluno(143, "Leandro Nunes"));
+		lista4.inserir(new Aluno(773, "Otenário Márcio"));
+		lista4.inserir(new Aluno(144, "Asguardo Minto"));
+		lista4.inserir(new Aluno(467, "Xelofone Lopes"));
+		lista4.inserir(new Aluno(875, "Honório Mendes"));
+		lista4.inserir(new Aluno(345, "Astrovaldo Silva"));
+		lista4.inserir(new Aluno(653, "Leôncio Maverique"));
+		lista4.inserir(new Aluno(454, "Potro Jonas"));
+		lista4.inserir(new Aluno(351, "Morcovo Neves"));
+		lista4.inserir(new Aluno(235, "Salgado Filho"));
 		
 //		System.out.println(lista1);
 		System.out.println(lista2);

@@ -14,11 +14,12 @@ public class Aluno {
 
     @Override
     public String toString() {
-        return "Aluno [" +
-                "matricula=" + matricula +
-                ", nome='" + nome + '\'' +
-                ']';
+        return "Aluno {\n" +
+                "  Matrícula: " + matricula + "\n" +
+                "  Nome: '" + nome + "'\n" +
+                "}";
     }
+
 
     @Override
     public boolean equals(Object o) {
@@ -34,5 +35,9 @@ public class Aluno {
 
     public int getMatricula() {
         return matricula;
+    }
+
+    public String getNome() {
+        return nome;
     }
 }
