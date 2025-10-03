@@ -4,18 +4,19 @@ import java.util.Comparator;
 
 /**
  * Implementa uma Lista Simplesmente Encadeada (LSE)
- * @param <T> Tipo a ser armazenado na lista
+ * @param <T> Tip   o a ser armazenado na lista
  */
-public class LDEO<T> implements IListaOrdenada<T> {
+public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
 
     private No  head;
     private No  tail;
     private int qtdItens;
-    private Ordenacao ordem;
-    private Comparator<T> comparador;
+    private final Ordenacao ordem;
+    private final Comparator<T> comparador;
+    private No atual;
 
 
-    public enum Ordenacao { ASC, DESC };
+    public enum Ordenacao { ASC, DESC }
 
     //Construtor padrao da LDEO
     public LDEO(Ordenacao ordem, Comparator<T> comparador){
@@ -24,6 +25,7 @@ public class LDEO<T> implements IListaOrdenada<T> {
         this.head = null;
         this.tail = null;
         this.qtdItens = 0;
+        this.atual = null;
     }
 
 	/**
@@ -74,7 +76,7 @@ public class LDEO<T> implements IListaOrdenada<T> {
                     head.ant = no;
                     head = no;
                 }
-                // faz a troca quando achar a posicao correta para inserir o item
+                // faz as trocas enquanto o item da lista for maior/menor que o item que queremos inserir
                 else {
                     no.prox = aux;
                     no.ant = anterior;
@@ -92,6 +94,7 @@ public class LDEO<T> implements IListaOrdenada<T> {
                 tail.prox = no;
                 no.ant = tail;
                 tail = no;
+
 
             qtdItens++;
 
@@ -310,19 +313,60 @@ public class LDEO<T> implements IListaOrdenada<T> {
     /**
      * Retorna o nó da posição P.
      */
-    protected No localizarNo(int p) {
+    private No localizarNo(int p) {
 
-        if (p < 0 || p >= qtdItens)
-            return null;
+        if (p < 0 || p >= qtdItens) {
+            throw new IndexOutOfBoundsException("Posição inválida: " + p);
+        }
 
-            No aux = head;
+        No aux = head;
 
-            while (p > 0) {
-                aux = aux.prox;
-                p--;
-            }
-            return aux;
+        while (p > 0) {
+            aux = aux.prox;
+            p--;
+        }
+        return aux;
 
 
     }
+    @Override
+    public boolean temProximo() {
+        // se ainda não começou, tem próximo se a lista não está vazia
+        if (atual == null) {
+            return head != null;
+        }
+        return atual.prox != null;
+    }
+
+    @Override
+    public T proximo() {
+        //Caso não tenha próximo
+        if (!temProximo()) return null;
+
+        //Se estiver no começo
+        if (atual == null) {
+            atual = head;
+        } else {
+            atual = atual.prox;
+        }
+        return atual.item;
+    }
+
+    @Override
+    public boolean temAnterior() {
+        // Se tiver no primeiro item ainda
+        if (atual == null) {
+            return false;
+        }
+        return atual.ant != null;
+    }
+
+    @Override
+    public T anterior() {
+        if (!temAnterior()) return null;
+
+        atual = atual.ant;
+        return atual.item;
+    }
+
 }
