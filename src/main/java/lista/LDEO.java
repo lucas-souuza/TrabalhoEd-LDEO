@@ -3,8 +3,8 @@ package lista;
 import java.util.Comparator;
 
 /**
- * Implementa uma Lista Simplesmente Encadeada (LSE)
- * @param <T> Tip   o a ser armazenado na lista
+ * Implementa uma Lista Duplamente Encadeada Ordenada(LDEO)
+ * @param <T> Tipo a ser armazenado na lista
  */
 public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
 
@@ -46,7 +46,7 @@ public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
 
     @Override
     public boolean inserir(T e) {
-        No aux, no, anterior;
+        No aux, no;
 
         // Cria o NÓ
         try {
@@ -64,8 +64,6 @@ public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
 
         }
         aux = head;
-        anterior = null;
-
         while (aux != null) {
             if (this.ordem == Ordenacao.ASC && this.comparador.compare(e, aux.item) < 0
              || this.ordem == Ordenacao.DESC && this.comparador.compare(e, aux.item) > 0) {
@@ -76,19 +74,18 @@ public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
                     head.ant = no;
                     head = no;
                 }
-                // faz as trocas enquanto o item da lista for maior/menor que o item que queremos inserir
+                // faz a troca quando o item da lista for maior/menor que o item que queremos inserir
                 else {
                     no.prox = aux;
-                    no.ant = anterior;
-                    anterior.prox = no;
+                    aux.ant.prox = no;
+                    no.ant = aux.ant;
                     aux.ant = no;
                 }
                 qtdItens++;
                 return true;
             }
-                anterior = aux;
-                aux = aux.prox;
 
+                aux = aux.prox;
             }
             // se chegou no fim e o aux for nulo, o item eh o ultimo (tail)
                 tail.prox = no;
@@ -97,7 +94,6 @@ public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
 
 
             qtdItens++;
-
             return true;
     }
 
@@ -175,7 +171,7 @@ public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
         
     @Override
     public T removerPosicao(int p) {
-        No no, anterior, proximo;
+        No no, aux, proximo;
         T item;
         
         // Verifica se P é válido
@@ -190,13 +186,15 @@ public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
             return removerFim();
         
         // AUX = nó da posição p-1
-        anterior = localizarNo(p-1);
-
-        no = anterior.prox;
+        aux = localizarNo(p-1);
+        //No = item a ser removido
+        no = aux.prox;
+        //o prox no vai receber o proximo do no a ser retirado
         proximo = no.prox;
-        anterior.prox = proximo;
+        aux.prox = proximo;
+
         if (proximo != null) {
-            proximo.ant = anterior;
+            proximo.ant = aux;
         }
 
         item = no.item;
@@ -205,7 +203,6 @@ public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
         no.ant = null;
         
         qtdItens--;
-        
         return item;
     }
     
@@ -367,6 +364,11 @@ public class LDEO<T> implements IListaOrdenada<T>, IteradorLista<T> {
 
         atual = atual.ant;
         return atual.item;
+    }
+
+    //metodo auxiliar caso o usuario queira reutilizar o interador
+    public void resetInterador(){
+        this.atual = null;
     }
 
 }

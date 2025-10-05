@@ -42,8 +42,8 @@ public class Main {
 
 //        IListaOrdenada<Object> lista3 = new LDEO<Object>(LDEO.Ordenacao.ASC, (o1, o2) ->
 //		{return o1 == o2;});
-		IListaOrdenada<Aluno> lista4 = new LDEO<Aluno>(LDEO.Ordenacao.ASC, (o1, o2) ->
-		{return o1.getNome().compareToIgnoreCase(o2.getNome()) ;});
+		LDEO<Aluno> lista4 = new LDEO<>(LDEO.Ordenacao.ASC, (o1, o2) ->
+                o1.getNome().compareToIgnoreCase(o2.getNome()));
 
 //		lista1.inserirFim(2);
 //		lista1.inserirFim(4);
@@ -90,8 +90,21 @@ public class Main {
 //		System.out.println(lista1);
 		System.out.println(lista2);
 //		System.out.println(lista3);
-		System.out.println(lista4);
+//		System.out.println(lista4);
 
+		while (lista4.temProximo()){
+			System.out.println(lista4.proximo());
+		}
+		// metodo auxiliar para rodar o iterator denovo
+		lista4.resetInterador();
+
+		while (lista4.temProximo()){
+			System.out.println(lista4.proximo());
+		}
+
+//		while (lista4.temAnterior()) {
+//			System.out.println(lista4.anterior());
+//		}
 
 	}
 
